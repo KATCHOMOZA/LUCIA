@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about MFERA AUTOHUB — Malawi's most trusted car dealership. Our story, team, and values.">
+  <title>About Us | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero {
+      padding: calc(var(--nav-h) + 60px) 0 0;
+      position: relative; overflow: hidden;
+    }
+    .about-hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; padding-bottom: 80px;
+    }
+    .about-hero-img {
+      position: relative;
+    }
+    .about-hero-img img {
+      width: 100%; height: 520px; object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .about-hero-img .float-card {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--gold); padding: 22px 28px;
+      border-radius: var(--radius-lg);
+    }
+    .float-card-num { font-family: var(--font-display); font-size: 52px; color: var(--black); line-height: 1; }
+    .float-card-label { font-size: 13px; color: rgba(13,13,13,0.7); font-weight: 500; }
+
+    /* ---- Mission & Values ---- */
+    .values-section {
+      background: var(--black-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 0;
+    }
+    .value-item {
+      padding: 40px 32px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-lt);
+      transition: var(--transition);
+    }
+    .value-item:last-child { border-right: none; }
+    .value-item:hover { background: var(--black-3); }
+    .value-icon { font-size: 32px; margin-bottom: 16px; }
+    .value-title { font-family: var(--font-display); font-size: 22px; color: var(--ivory); margin-bottom: 8px; }
+    .value-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ---- Team ---- */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+      gap: 24px;
+    }
+    .team-card {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: var(--transition);
+    }
+    .team-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .team-img {
+      width: 100%; height: 220px; object-fit: cover;
+      background: var(--black-3);
+    }
+    .team-img-placeholder {
+      width: 100%; height: 220px; background: var(--black-3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 64px; color: var(--gold);
+    }
+    .team-body { padding: 20px; }
+    .team-name { font-family: var(--font-display); font-size: 22px; color: var(--ivory); }
+    .team-role { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-top: 4px; }
+    .team-bio { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+
+    /* ---- Timeline ---- */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 36px; }
+    .timeline-dot {
+      position: absolute; left: -27px; top: 4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--black-2); border: 2px solid var(--gold);
+    }
+    .timeline-year { font-family: var(--font-display); font-size: 18px; color: var(--gold); margin-bottom: 4px; }
+    .timeline-title { font-size: 15px; font-weight: 500; color: var(--ivory); margin-bottom: 4px; }
+    .timeline-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ---- Awards / Certs ---- */
+    .cert-strip {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cert-item {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px 28px;
+      text-align: center; min-width: 160px;
+    }
+    .cert-icon { font-size: 36px; margin-bottom: 10px; }
+    .cert-title { font-size: 13px; font-weight: 500; color: var(--ivory); }
+    .cert-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    @media (max-width: 900px) {
+      .about-hero-inner { grid-template-columns: 1fr; }
+      .about-hero-img .float-card { right: 0; bottom: -12px; }
+      .values-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 500px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .value-item { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Hero / Story -->
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-inner">
+      <div class="reveal">
+        <div class="section-label">Our Story</div>
+        <h1 class="section-heading">More Than Just<br><span>Selling Cars</span></h1>
+        <div class="gold-divider"></div>
+        <p style="font-size:15px;color:var(--ivory-2);line-height:1.85;margin:24px 0;">
+          MFERA AUTOHUB was born in 2017 from a simple frustration — buying a quality used car in Malawi was too risky, too opaque, and too stressful. Our founder, Emmanuel Mfera, believed there was a better way.
+        </p>
+        <p style="font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:32px;">
+          Starting with just 6 vehicles in a small yard in Area 47, Lilongwe, we built our reputation one honest deal at a time. Today, we're Malawi's most trusted pre-owned dealership — with over 500 vehicles sold, 200+ in stock, and a team of 18 passionate car people.
+        </p>
+        <div class="trust-badges">
+          <div class="trust-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Est. 2017</div>
+          <div class="trust-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg> 18-person Team</div>
+          <div class="trust-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 500+ Cars Sold</div>
+        </div>
+      </div>
+      <div class="about-hero-img reveal">
+        <img src="https://images.unsplash.com/photo-1562141961-b8a5a38f9cb5?w=800&q=80" alt="MFERA AUTOHUB Showroom">
+        <div class="float-card">
+          <div class="float-card-num">4.9★</div>
+          <div class="float-card-label">Customer Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values-section">
+  <div class="container" style="padding:0;">
+    <div class="values-grid">
+      <div class="value-item reveal">
+        <div class="value-icon">🔍</div>
+        <div class="value-title">Transparency</div>
+        <div class="value-desc">Every car's history is disclosed upfront. No hidden faults. No doctored odometers. Just the truth.</div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Trust</div>
+        <div class="value-desc">We build relationships, not transactions. Our customers return — and bring their friends and family.</div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">🏆</div>
+        <div class="value-title">Quality</div>
+        <div class="value-desc">Every vehicle passes our 150-point inspection. If it doesn't meet our standards, we don't sell it.</div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">❤️</div>
+        <div class="value-title">Community</div>
+        <div class="value-desc">We're proudly Malawian. We create jobs, support local businesses, and invest in our community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item"><div class="stat-num">2017</div><div class="stat-label">Year Founded</div></div>
+    <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">Team Members</div></div>
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Cars Sold</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Showroom Locations</div></div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<section class="section-gap" id="story">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+      <div class="reveal">
+        <div class="section-label">Our Journey</div>
+        <h2 class="section-heading" style="margin-bottom:40px;">How We <span>Grew</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2017</div>
+            <div class="timeline-title">Humble Beginnings</div>
+            <div class="timeline-desc">Started with 6 vehicles and a dream. Emmanuel Mfera rented a small yard in Area 47, Lilongwe and sold his first car within the first week.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2019</div>
+            <div class="timeline-title">First Showroom Opened</div>
+            <div class="timeline-desc">Moved into a proper showroom, hired our first team of 5, and introduced our 150-point inspection process. Stock grew to 40 vehicles.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2021</div>
+            <div class="timeline-title">Finance Partnership</div>
+            <div class="timeline-desc">Partnered with two major Malawian banks to offer in-house finance. This opened car ownership to thousands more Malawians.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2023</div>
+            <div class="timeline-title">Blantyre Branch Opens</div>
+            <div class="timeline-desc">Expanded to Blantyre to serve southern Malawi. Second location, second showroom, same MFERA standards.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2025</div>
+            <div class="timeline-title">500 Cars Milestone</div>
+            <div class="timeline-desc">Celebrated our 500th vehicle sale and launched our online platform — making car shopping accessible from anywhere in Malawi.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-label" id="team">Our Team</div>
+        <h2 class="section-heading" style="margin-bottom:32px;">The <span>People</span></h2>
+        <div class="team-grid" style="grid-template-columns:repeat(2,1fr);gap:16px;">
+          <div class="team-card">
+            <div class="team-img-placeholder">EM</div>
+            <div class="team-body">
+              <div class="team-name">Emmanuel Mfera</div>
+              <div class="team-role">Founder & CEO</div>
+              <div class="team-bio">15+ years in the automotive industry. Passionate about bringing transparency to car buying in Malawi.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-placeholder">GK</div>
+            <div class="team-body">
+              <div class="team-name">Grace Kachali</div>
+              <div class="team-role">Head of Sales</div>
+              <div class="team-bio">Former banker turned car sales expert. Specialises in matching the right car to the right customer.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-placeholder">BN</div>
+            <div class="team-body">
+              <div class="team-name">Boniface Ng'oma</div>
+              <div class="team-role">Chief Inspector</div>
+              <div class="team-bio">Master mechanic with 20 years of experience. Every car that enters MFERA is inspected by Boniface's team.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-placeholder">TZ</div>
+            <div class="team-body">
+              <div class="team-name">Thandiwe Zulu</div>
+              <div class="team-role">Finance Manager</div>
+              <div class="team-bio">CPA-qualified. Makes complex finance simple and finds the best plan for every budget and situation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section-gap" style="background:var(--black-2);border-top:1px solid var(--border-lt);">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Recognition</div>
+      <h2 class="section-heading">Our <span>Accreditations</span></h2>
+      <div class="gold-divider center"></div>
+    </div>
+    <div class="cert-strip reveal">
+      <div class="cert-item">
+        <div class="cert-icon">🏛️</div>
+        <div class="cert-title">MRA Registered</div>
+        <div class="cert-desc">Malawi Revenue Authority</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">🚗</div>
+        <div class="cert-title">MADA Member</div>
+        <div class="cert-desc">Motor Vehicle Dealers Assoc.</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-title">Best Dealer 2024</div>
+        <div class="cert-desc">Malawi Business Awards</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">⭐</div>
+        <div class="cert-title">4.9★ Rating</div>
+        <div class="cert-desc">Google & Facebook Reviews</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">🔒</div>
+        <div class="cert-title">ISO Compliant</div>
+        <div class="cert-desc">Quality Management Standards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-gap">
+  <div class="container">
+    <div style="background:var(--gold);border-radius:var(--radius-lg);padding:56px;text-align:center;" class="reveal">
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,52px);color:var(--black);margin-bottom:12px;">Come Visit Our Showroom</h2>
+      <p style="font-size:15px;color:rgba(13,13,13,0.7);margin-bottom:28px;">Area 47, Lilongwe · Open Mon–Sat 7:30am–6pm · Sun 9am–2pm</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-dark btn-lg">Get Directions →</a>
+        <button class="btn btn-outline btn-lg" style="border-color:rgba(13,13,13,0.2);color:var(--black);" onclick="waEnquire()">💬 WhatsApp Us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

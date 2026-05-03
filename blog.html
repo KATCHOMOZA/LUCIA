@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Car buying tips, maintenance advice and automotive news from MFERA AUTOHUB — Malawi's leading car dealership.">
+  <title>Blog & Tips | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 48px) 0 56px;
+      background: var(--black-2); border-bottom: 1px solid var(--border);
+    }
+    .blog-layout {
+      display: grid; grid-template-columns: 1fr 320px;
+      gap: 48px; padding: 60px 0 80px; align-items: start;
+    }
+
+    /* ---- Featured Post ---- */
+    .featured-post {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      margin-bottom: 32px; transition: var(--transition);
+      cursor: pointer;
+    }
+    .featured-post:hover { border-color: var(--gold); }
+    .featured-post-img { width: 100%; height: 320px; object-fit: cover; }
+    .featured-post-body { padding: 32px; }
+    .post-category {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .post-title { font-family: var(--font-display); font-size: 32px; color: var(--ivory); margin-bottom: 12px; line-height: 1.1; }
+    .post-title:hover { color: var(--gold); }
+    .post-excerpt { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+    .post-meta { display: flex; gap: 20px; font-size: 12px; color: var(--muted); }
+    .post-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ---- Post Grid ---- */
+    .post-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .post-card {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: var(--transition); cursor: pointer;
+    }
+    .post-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .post-card-img { width: 100%; height: 180px; object-fit: cover; }
+    .post-card-body { padding: 20px; }
+    .post-card-title { font-family: var(--font-display); font-size: 20px; color: var(--ivory); margin: 6px 0 10px; line-height: 1.2; }
+    .post-card-excerpt { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+    .post-card-meta { font-size: 12px; color: var(--muted); display: flex; gap: 14px; }
+
+    /* ---- Sidebar ---- */
+    .sidebar-widget {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      margin-bottom: 20px;
+    }
+    .widget-heading { font-family: var(--font-display); font-size: 20px; color: var(--ivory); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-lt); }
+
+    .category-list { display: flex; flex-direction: column; gap: 0; }
+    .category-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border-lt);
+      font-size: 14px; cursor: pointer; transition: var(--transition);
+      color: var(--muted);
+    }
+    .category-item:last-child { border-bottom: none; }
+    .category-item:hover { color: var(--gold); }
+    .cat-count { background: var(--black-3); border: 1px solid var(--border); padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+
+    .popular-post { display: flex; gap: 12px; margin-bottom: 16px; cursor: pointer; }
+    .popular-post:last-child { margin-bottom: 0; }
+    .popular-img { width: 68px; height: 56px; border-radius: var(--radius); object-fit: cover; flex-shrink: 0; }
+    .popular-title { font-size: 13px; font-weight: 500; color: var(--ivory-2); line-height: 1.4; margin-bottom: 4px; }
+    .popular-title:hover { color: var(--gold); }
+    .popular-date { font-size: 11px; color: var(--muted); }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: 12px; color: var(--muted); cursor: pointer; transition: var(--transition); }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .blog-layout { grid-template-columns: 1fr; }
+      .post-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> Blog</div>
+    <div class="section-label">Knowledge Hub</div>
+    <h1 class="section-heading">Blog &amp; <span>Tips</span></h1>
+    <div class="gold-divider"></div>
+    <p style="color:var(--muted);max-width:480px;margin-top:16px;font-size:15px;">
+      Expert car buying advice, maintenance guides, and local market insights — all tailored for Malawi.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="blog-layout">
+    <!-- Main -->
+    <main>
+      <!-- Featured Post -->
+      <div class="featured-post reveal">
+        <img class="featured-post-img" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80" alt="Car buying guide">
+        <div class="featured-post-body">
+          <span class="post-category">★ Featured · Buying Guide</span>
+          <h2 class="post-title">The Ultimate Guide to Buying a Used Car in Malawi (2025)</h2>
+          <p class="post-excerpt">Buying a used car in Malawi can feel overwhelming — especially with the risk of hidden faults, dodgy paperwork, and overpriced clunkers. This guide walks you through every step, from setting your budget to signing the transfer documents, so you drive away with confidence.</p>
+          <div class="post-meta">
+            <span>✍ Emmanuel Mfera</span>
+            <span>📅 May 2025</span>
+            <span>⏱ 8 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post Grid -->
+      <div class="post-grid">
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Finance tips">
+          <div class="post-card-body">
+            <span class="post-category">Finance</span>
+            <div class="post-card-title">5 Things to Know Before Getting Car Finance in Malawi</div>
+            <div class="post-card-excerpt">Interest rates, deposit requirements, documentation — here's what every buyer needs to understand before signing a finance agreement.</div>
+            <div class="post-card-meta"><span>📅 April 2025</span><span>⏱ 5 min</span></div>
+          </div>
+        </div>
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Best SUVs">
+          <div class="post-card-body">
+            <span class="post-category">Reviews</span>
+            <div class="post-card-title">Top 5 SUVs for Malawi's Roads in 2025</div>
+            <div class="post-card-excerpt">From the Prado to the Defender — we rank the best SUVs for handling Malawi's diverse road conditions, from tarmac to bush.</div>
+            <div class="post-card-meta"><span>📅 March 2025</span><span>⏱ 6 min</span></div>
+          </div>
+        </div>
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&q=80" alt="Car maintenance">
+          <div class="post-card-body">
+            <span class="post-category">Maintenance</span>
+            <div class="post-card-title">How to Maintain Your Car in Malawi's Climate</div>
+            <div class="post-card-excerpt">Heat, dust, and rainy seasons take a toll on vehicles. Our chief inspector shares the maintenance schedule every Malawian car owner should follow.</div>
+            <div class="post-card-meta"><span>📅 February 2025</span><span>⏱ 7 min</span></div>
+          </div>
+        </div>
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1623006771994-f6e8a4f7f010?w=600&q=80" alt="Toyota vs BMW">
+          <div class="post-card-body">
+            <span class="post-category">Comparison</span>
+            <div class="post-card-title">Toyota vs BMW: Which is the Better Buy in Malawi?</div>
+            <div class="post-card-excerpt">Reliability, running costs, resale value, and spare parts availability — a practical comparison for the Malawian market.</div>
+            <div class="post-card-meta"><span>📅 January 2025</span><span>⏱ 5 min</span></div>
+          </div>
+        </div>
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Transfer process">
+          <div class="post-card-body">
+            <span class="post-category">Legal</span>
+            <div class="post-card-title">How Vehicle Transfer of Ownership Works in Malawi</div>
+            <div class="post-card-excerpt">Step-by-step guide to the MRA transfer process — documents needed, fees, common pitfalls, and how to avoid scams.</div>
+            <div class="post-card-meta"><span>📅 December 2024</span><span>⏱ 6 min</span></div>
+          </div>
+        </div>
+        <div class="post-card reveal">
+          <img class="post-card-img" src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?w=600&q=80" alt="Sell your car">
+          <div class="post-card-body">
+            <span class="post-category">Selling</span>
+            <div class="post-card-title">When is the Right Time to Sell Your Car?</div>
+            <div class="post-card-excerpt">Mileage, age, repair costs, resale value — we break down the signals that tell you it's time to move on and get a better deal.</div>
+            <div class="post-card-meta"><span>📅 November 2024</span><span>⏱ 4 min</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:40px;">
+        <button class="btn btn-outline btn-lg">Load More Articles</button>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside>
+      <!-- Search -->
+      <div class="sidebar-widget reveal">
+        <div class="widget-heading">Search</div>
+        <div style="display:flex;gap:8px;">
+          <input class="form-input" placeholder="Search articles..." style="flex:1;">
+          <button class="btn btn-gold btn-sm">→</button>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-widget reveal">
+        <div class="widget-heading">Categories</div>
+        <div class="category-list">
+          <div class="category-item">Buying Guides <span class="cat-count">12</span></div>
+          <div class="category-item">Finance Tips <span class="cat-count">8</span></div>
+          <div class="category-item">Car Reviews <span class="cat-count">15</span></div>
+          <div class="category-item">Maintenance <span class="cat-count">10</span></div>
+          <div class="category-item">Selling Advice <span class="cat-count">6</span></div>
+          <div class="category-item">Malawi Market <span class="cat-count">9</span></div>
+          <div class="category-item">Legal & Transfer <span class="cat-count">5</span></div>
+        </div>
+      </div>
+
+      <!-- Popular Posts -->
+      <div class="sidebar-widget reveal">
+        <div class="widget-heading">Popular Posts</div>
+        <div class="popular-post">
+          <img class="popular-img" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=200&q=80" alt="">
+          <div>
+            <div class="popular-title">The Ultimate Guide to Buying a Used Car in Malawi</div>
+            <div class="popular-date">May 2025 · 8 min read</div>
+          </div>
+        </div>
+        <div class="popular-post">
+          <img class="popular-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="">
+          <div>
+            <div class="popular-title">Top 5 SUVs for Malawi's Roads in 2025</div>
+            <div class="popular-date">March 2025 · 6 min read</div>
+          </div>
+        </div>
+        <div class="popular-post">
+          <img class="popular-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=200&q=80" alt="">
+          <div>
+            <div class="popular-title">5 Things to Know Before Car Finance</div>
+            <div class="popular-date">April 2025 · 5 min read</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="sidebar-widget reveal">
+        <div class="widget-heading">Tags</div>
+        <div class="tag-cloud">
+          <span class="tag">Toyota</span><span class="tag">BMW</span><span class="tag">Finance</span>
+          <span class="tag">SUV</span><span class="tag">Lilongwe</span><span class="tag">Transfer</span>
+          <span class="tag">Maintenance</span><span class="tag">Land Cruiser</span>
+          <span class="tag">Test Drive</span><span class="tag">Used Cars</span>
+          <span class="tag">4x4</span><span class="tag">MRA</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="background:var(--gold);border-radius:var(--radius-lg);padding:28px;text-align:center;" class="reveal">
+        <div style="font-family:var(--font-display);font-size:26px;color:var(--black);margin-bottom:8px;">Ready to Buy?</div>
+        <p style="font-size:13px;color:rgba(13,13,13,0.7);margin-bottom:16px;">Browse our full inventory of quality vehicles.</p>
+        <a href="inventory.html" class="btn btn-dark w-full">Browse Cars →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

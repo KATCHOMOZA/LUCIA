@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse MFERA AUTOHUB's full inventory of quality pre-owned vehicles in Malawi. Filter by make, price, year and more.">
+  <title>Inventory | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      background: var(--black-2);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--nav-h) + 40px) 0 40px;
+    }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--gold); }
+    .breadcrumb a::after { content: ' / '; color: var(--muted); }
+
+    .inventory-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      padding-top: 40px;
+    }
+
+    /* ---- Filters ---- */
+    .filter-panel {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: sticky; top: calc(var(--nav-h) + 20px);
+      height: fit-content;
+    }
+    .filter-heading {
+      font-family: var(--font-display);
+      font-size: 20px; color: var(--ivory); margin-bottom: 20px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border-lt);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .filter-reset { font-size: 12px; color: var(--gold); cursor: pointer; font-family: var(--font-body); background:none;border:none; }
+    .filter-section { margin-bottom: 24px; }
+    .filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 500; margin-bottom: 10px; }
+    .filter-check-list { display: flex; flex-direction: column; gap: 8px; }
+    .filter-check {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 13px; color: var(--ivory-3); cursor: pointer;
+    }
+    .filter-check input[type="checkbox"] { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; }
+    .filter-check:hover { color: var(--ivory); }
+
+    .price-range-vals {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--gold); margin-top: 10px; font-weight: 500;
+    }
+
+    /* ---- Results Bar ---- */
+    .results-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    .results-count { font-size: 14px; color: var(--muted); }
+    .results-count strong { color: var(--ivory); }
+    .sort-select { background: var(--black-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 9px 14px; color: var(--ivory); font-size: 13px; outline: none; }
+    .view-toggle { display: flex; gap: 4px; }
+    .view-btn { background: var(--black-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; color: var(--muted); font-size: 15px; cursor: pointer; transition: var(--transition); }
+    .view-btn.active { border-color: var(--gold); color: var(--gold); }
+
+    /* ---- Car Grid ---- */
+    .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .car-grid.list-view { grid-template-columns: 1fr; }
+    .car-grid.list-view .car-card { display: grid; grid-template-columns: 260px 1fr; }
+    .car-grid.list-view .car-card-img { height: 100%; min-height: 180px; }
+
+    /* ---- No Results ---- */
+    .no-results {
+      text-align: center; padding: 60px 20px; color: var(--muted);
+      grid-column: 1/-1;
+    }
+    .no-results-icon { font-size: 48px; margin-bottom: 16px; }
+
+    /* ---- Pagination ---- */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 40px; }
+    .page-btn {
+      width: 38px; height: 38px; border: 1px solid var(--border);
+      background: var(--black-2); color: var(--muted); border-radius: var(--radius);
+      font-size: 14px; cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .page-btn.active { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 600; }
+    .page-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .inventory-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; display: none; }
+      .filter-panel.open { display: block; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> Inventory</div>
+    <div class="section-label">Our Collection</div>
+    <h1 class="section-heading">Browse <span>Inventory</span></h1>
+    <p style="color:var(--muted);margin-top:8px;font-size:15px;">
+      <span id="total-count">0</span> vehicles available · Updated daily
+    </p>
+  </div>
+</div>
+
+<!-- Mobile filter toggle -->
+<div class="container" style="padding-top:16px;display:none;" id="mobile-filter-bar">
+  <button class="btn btn-outline btn-sm" onclick="document.querySelector('.filter-panel').classList.toggle('open')">⚙ Filters</button>
+</div>
+
+<div class="container">
+  <div class="inventory-layout">
+    <!-- ======= FILTERS ======= -->
+    <aside class="filter-panel">
+      <div class="filter-heading">
+        Filters
+        <button class="filter-reset" onclick="resetFilters()">Clear All</button>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Price Range</div>
+        <input type="range" id="price-max" min="5000000" max="70000000" step="1000000" value="70000000" oninput="updatePriceLabel();applyFilters()">
+        <div class="price-range-vals">
+          <span>MWK 5M</span>
+          <span id="price-max-label">MWK 70M</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Make</div>
+        <div class="filter-check-list" id="make-filters"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Fuel Type</div>
+        <div class="filter-check-list">
+          <label class="filter-check"><input type="checkbox" value="Diesel" onchange="applyFilters()"> Diesel</label>
+          <label class="filter-check"><input type="checkbox" value="Petrol" onchange="applyFilters()"> Petrol</label>
+          <label class="filter-check"><input type="checkbox" value="Hybrid" onchange="applyFilters()"> Hybrid</label>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Transmission</div>
+        <div class="filter-check-list">
+          <label class="filter-check"><input type="checkbox" value="Automatic" onchange="applyFilters()"> Automatic</label>
+          <label class="filter-check"><input type="checkbox" value="Manual" onchange="applyFilters()"> Manual</label>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Year (from)</div>
+        <select class="form-select" id="year-filter" onchange="applyFilters()">
+          <option value="0">Any Year</option>
+          <option value="2022">2022+</option>
+          <option value="2020">2020+</option>
+          <option value="2018">2018+</option>
+          <option value="2016">2016+</option>
+        </select>
+      </div>
+
+      <button class="btn btn-gold w-full" style="margin-top:8px;" onclick="applyFilters()">Apply Filters</button>
+    </aside>
+
+    <!-- ======= RESULTS ======= -->
+    <div>
+      <div class="results-bar">
+        <div class="results-count"><strong id="result-count">0</strong> vehicles found</div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <select class="sort-select" id="sort-select" onchange="applyFilters()">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="year-desc">Newest First</option>
+            <option value="mileage-asc">Lowest Mileage</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="grid-btn" onclick="setView('grid')" title="Grid">⊞</button>
+            <button class="view-btn" id="list-btn" onclick="setView('list')" title="List">≡</button>
+          </div>
+        </div>
+      </div>
+      <div class="car-grid" id="car-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<div style="height:80px;"></div>
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  let currentView = 'grid';
+  const CARS_PER_PAGE = 6;
+  let currentPage = 1;
+  let filteredCars = [...CARS];
+
+  // Build make filter checkboxes
+  const makes = [...new Set(CARS.map(c => c.make))];
+  document.getElementById('make-filters').innerHTML = makes.map(m =>
+    `<label class="filter-check"><input type="checkbox" value="${m}" onchange="applyFilters()"> ${m}</label>`
+  ).join('');
+
+  document.getElementById('total-count').textContent = CARS.length;
+
+  function updatePriceLabel() {
+    const v = parseInt(document.getElementById('price-max').value);
+    document.getElementById('price-max-label').textContent = 'MWK ' + (v/1000000).toFixed(0) + 'M';
+  }
+
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[type=checkbox][value="${name}"]`)].map(el => el.checked ? el.value : null).filter(Boolean);
+  }
+
+  function applyFilters() {
+    const priceMax = parseInt(document.getElementById('price-max').value);
+    const yearMin  = parseInt(document.getElementById('year-filter').value) || 0;
+    const sort     = document.getElementById('sort-select').value;
+
+    const fuels  = [...document.querySelectorAll('#car-grid ~ div, .filter-panel')].length > 0
+      ? [...document.querySelectorAll('.filter-check input:checked')]
+          .filter(el => ['Diesel','Petrol','Hybrid'].includes(el.value)).map(el => el.value)
+      : [];
+    const trans  = [...document.querySelectorAll('.filter-check input:checked')]
+          .filter(el => ['Automatic','Manual'].includes(el.value)).map(el => el.value);
+    const selMakes = [...document.querySelectorAll('#make-filters input:checked')].map(el => el.value);
+
+    filteredCars = CARS.filter(c => {
+      if (c.price > priceMax) return false;
+      if (c.year < yearMin) return false;
+      if (fuels.length && !fuels.includes(c.fuel)) return false;
+      if (trans.length && !trans.includes(c.transmission)) return false;
+      if (selMakes.length && !selMakes.includes(c.make)) return false;
+      return true;
+    });
+
+    // Sort
+    if (sort === 'price-asc')  filteredCars.sort((a,b) => a.price - b.price);
+    if (sort === 'price-desc') filteredCars.sort((a,b) => b.price - a.price);
+    if (sort === 'year-desc')  filteredCars.sort((a,b) => b.year - a.year);
+    if (sort === 'mileage-asc') filteredCars.sort((a,b) => a.mileage - b.mileage);
+
+    currentPage = 1;
+    renderPage();
+  }
+
+  function renderPage() {
+    const start = (currentPage - 1) * CARS_PER_PAGE;
+    const pageItems = filteredCars.slice(start, start + CARS_PER_PAGE);
+    const grid = document.getElementById('car-grid');
+
+    document.getElementById('result-count').textContent = filteredCars.length;
+
+    if (!pageItems.length) {
+      grid.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><p>No vehicles match your filters.</p><button class="btn btn-ghost btn-sm" style="margin-top:12px;" onclick="resetFilters()">Clear Filters</button></div>`;
+    } else {
+      grid.innerHTML = pageItems.map(c => renderCarCard(c)).join('');
+    }
+    if (currentView === 'list') grid.classList.add('list-view'); else grid.classList.remove('list-view');
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const pages = Math.ceil(filteredCars.length / CARS_PER_PAGE);
+    const pg = document.getElementById('pagination');
+    if (pages <= 1) { pg.innerHTML = ''; return; }
+    let html = '';
+    for (let i=1; i<=pages; i++) html += `<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+    pg.innerHTML = html;
+  }
+
+  function goPage(p) { currentPage = p; renderPage(); window.scrollTo({top: 200, behavior:'smooth'}); }
+
+  function setView(v) {
+    currentView = v;
+    document.getElementById('grid-btn').classList.toggle('active', v==='grid');
+    document.getElementById('list-btn').classList.toggle('active', v==='list');
+    renderPage();
+  }
+
+  function resetFilters() {
+    document.querySelectorAll('.filter-panel input[type=checkbox]').forEach(el => el.checked = false);
+    document.getElementById('price-max').value = 70000000;
+    document.getElementById('year-filter').value = 0;
+    updatePriceLabel();
+    applyFilters();
+  }
+
+  // Check URL params from homepage search
+  const params = new URLSearchParams(location.search);
+  if (params.get('make')) {
+    const cb = document.querySelector(`#make-filters input[value="${params.get('make')}"]`);
+    if (cb) cb.checked = true;
+  }
+  if (params.get('maxPrice')) {
+    document.getElementById('price-max').value = params.get('maxPrice');
+    updatePriceLabel();
+  }
+
+  updatePriceLabel();
+  applyFilters();
+
+  if (window.innerWidth <= 900) document.getElementById('mobile-filter-bar').style.display = 'block';
+</script>
+</body>
+</html>

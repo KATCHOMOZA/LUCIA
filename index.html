@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MFERA AUTOHUB — Malawi's premier pre-owned vehicle dealership. Quality inspected vehicles with finance options. Based in Lilongwe.">
+  <title>MFERA AUTOHUB | Malawi's Premier Car Dealership</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+    }
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1493238792000-8113da705763?w=1600&q=80') center/cover;
+      opacity: 0.18;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(13,13,13,0.95) 45%, rgba(13,13,13,0.4) 100%);
+    }
+    /* Gold geometric accent */
+    .hero-geo {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 640px; height: 640px; border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50%; z-index: 1; pointer-events: none;
+    }
+    .hero-geo::before {
+      content: ''; position: absolute; inset: 40px;
+      border: 1px solid rgba(201,168,76,0.07); border-radius: 50%;
+    }
+    .hero-geo::after {
+      content: ''; position: absolute; inset: 80px;
+      border: 1px solid rgba(201,168,76,0.05); border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1240px; margin: 0 auto; padding: 0 24px;
+      padding-top: var(--nav-h);
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 20px;
+    }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 9vw, 108px);
+      line-height: 0.92;
+      color: var(--ivory);
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+    .hero-title .line2 { color: var(--gold); display: block; }
+
+    .hero-sub {
+      font-size: 16px; color: var(--ivory-3); max-width: 440px;
+      line-height: 1.7; margin-bottom: 36px; font-weight: 300;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+    .hero-trust {
+      display: flex; gap: 28px; flex-wrap: wrap;
+      padding-top: 32px; border-top: 1px solid var(--border-lt);
+    }
+
+    /* ---- Quick Search Bar ---- */
+    .search-bar {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 14px; align-items: end;
+      max-width: 960px;
+      margin: -28px auto 0;
+      position: relative; z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    .search-field label {
+      display: block; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--gold); margin-bottom: 6px; font-weight: 500;
+    }
+
+    /* ---- Featured Section ---- */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ---- Why Us ---- */
+    .why-us-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: var(--transition);
+    }
+    .why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .why-icon {
+      width: 48px; height: 48px; background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 18px;
+    }
+    .why-title { font-family: var(--font-display); font-size: 22px; color: var(--ivory); margin-bottom: 8px; }
+    .why-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ---- Testimonials ---- */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+    }
+    .testi-quote { font-size: 40px; color: var(--gold); line-height: 1; margin-bottom: 12px; font-family: var(--font-serif); }
+    .testi-text { font-size: 15px; color: var(--ivory-2); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 16px; color: var(--black); flex-shrink: 0;
+    }
+    .testi-name { font-weight: 500; font-size: 14px; }
+    .testi-role { font-size: 12px; color: var(--muted); }
+
+    /* ---- CTA Banner ---- */
+    .cta-banner {
+      background: var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .cta-banner-title {
+      font-family: var(--font-display); font-size: clamp(28px,4vw,48px);
+      color: var(--black); line-height: 1.05;
+    }
+    .cta-banner-sub { font-size: 15px; color: rgba(13,13,13,0.7); margin-top: 8px; }
+    .btn-dark { background: var(--black); color: var(--gold); }
+    .btn-dark:hover { background: var(--black-2); transform: translateY(-1px); }
+
+    @media (max-width: 900px) {
+      .search-bar { grid-template-columns: 1fr 1fr; }
+      .search-bar .btn { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .search-bar { grid-template-columns: 1fr; }
+      .search-bar .btn { grid-column: 1; }
+      .cta-banner { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-geo"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">Malawi's Premier Dealership</div>
+    <h1 class="hero-title fade-up fade-up-d1">
+      Drive Your
+      <span class="line2">Dream Car</span>
+    </h1>
+    <p class="hero-sub fade-up fade-up-d2">
+      Inspected, certified, and ready. Over 200 quality vehicles at Malawi's most trusted car dealership — with flexible finance options.
+    </p>
+    <div class="hero-ctas fade-up fade-up-d3">
+      <a href="inventory.html" class="btn btn-gold btn-lg">Browse Inventory →</a>
+      <a href="finance.html" class="btn btn-outline btn-lg">Calculate Finance</a>
+    </div>
+    <div class="hero-trust fade-up fade-up-d4">
+      <div class="trust-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Fully Inspected
+      </div>
+      <div class="trust-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Warranty Options
+      </div>
+      <div class="trust-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        Finance Available
+      </div>
+      <div class="trust-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        7-Day Return Policy
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK SEARCH ============ -->
+<div class="container" style="position:relative;z-index:10;">
+  <div class="search-bar">
+    <div class="search-field">
+      <label>Make</label>
+      <select class="form-select" id="s-make">
+        <option value="">Any Make</option>
+        <option>Toyota</option><option>BMW</option><option>Mercedes-Benz</option>
+        <option>Land Rover</option><option>Volkswagen</option><option>Mazda</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Model</label>
+      <select class="form-select" id="s-model">
+        <option value="">Any Model</option>
+        <option>Land Cruiser</option><option>Hilux</option><option>Prado</option>
+        <option>X5</option><option>GLE</option><option>Defender</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Max Budget (MWK)</label>
+      <select class="form-select" id="s-price">
+        <option value="">Any Budget</option>
+        <option value="20000000">Up to 20M</option>
+        <option value="35000000">Up to 35M</option>
+        <option value="50000000">Up to 50M</option>
+        <option value="999999999">50M+</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Type</label>
+      <select class="form-select" id="s-type">
+        <option value="">All Types</option>
+        <option>SUV / 4x4</option><option>Pickup Truck</option>
+        <option>Sedan</option><option>Crossover</option>
+      </select>
+    </div>
+    <button class="btn btn-gold" onclick="doSearch()">Search →</button>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<div class="stats-strip" style="margin-top:56px;">
+  <div class="stats-strip-inner">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Cars Sold</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Years in Business</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Customer Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Cars in Stock</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FEATURED CARS ============ -->
+<section class="section-gap">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Our Collection</div>
+      <h2 class="section-heading">Featured <span>Vehicles</span></h2>
+      <div class="gold-divider center"></div>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto;font-size:15px;">
+        Hand-picked, thoroughly inspected vehicles ready for Malawian roads.
+      </p>
+    </div>
+    <div class="featured-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="inventory.html" class="btn btn-ghost btn-lg reveal">View All Vehicles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY MFERA ============ -->
+<section class="section-gap" style="background:var(--black-2);border-top:1px solid var(--border-lt);border-bottom:1px solid var(--border-lt);">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Why Choose Us</div>
+      <h2 class="section-heading">The <span>MFERA</span> Promise</h2>
+      <div class="gold-divider center"></div>
+    </div>
+    <div class="why-us-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🔍</div>
+        <div class="why-title">150-Point Inspection</div>
+        <div class="why-desc">Every vehicle passes our rigorous 150-point mechanical and cosmetic inspection before it reaches our showroom.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📄</div>
+        <div class="why-title">Clear History</div>
+        <div class="why-desc">Full service records and vehicle history provided upfront. No hidden surprises — just complete transparency.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💰</div>
+        <div class="why-title">Flexible Finance</div>
+        <div class="why-desc">Competitive finance plans tailored for Malawi. Low deposits, flexible terms — drive your car today, pay over time.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔄</div>
+        <div class="why-title">7-Day Return</div>
+        <div class="why-desc">Not happy? Return it within 7 days, no questions asked. We stand behind every car we sell.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">Warranty Included</div>
+        <div class="why-desc">Selected vehicles come with a 3-month or 5,000km warranty — whichever comes first. Drive with confidence.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📞</div>
+        <div class="why-title">After-Sale Support</div>
+        <div class="why-desc">Our team is available 7 days a week on WhatsApp. We don't disappear once you buy — we're here for the life of your car.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section-gap">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;" class="reveal">
+      <div>
+        <div class="section-label">How It Works</div>
+        <h2 class="section-heading" style="margin-bottom:20px;">Buying a Car <span>Made Simple</span></h2>
+        <div class="gold-divider"></div>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:24px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:var(--gold);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;flex-shrink:0;">1</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:4px;">Browse & Shortlist</div>
+              <div style="font-size:14px;color:var(--muted);">Explore our online inventory and save your favourites. Filter by budget, make, or body type.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:var(--gold);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;flex-shrink:0;">2</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:4px;">Book a Test Drive</div>
+              <div style="font-size:14px;color:var(--muted);">WhatsApp or call us to schedule a test drive at our Lilongwe showroom — or we'll bring the car to you.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:var(--gold);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;flex-shrink:0;">3</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:4px;">Finance or Pay Cash</div>
+              <div style="font-size:14px;color:var(--muted);">Choose your payment option. We offer cash, bank transfer, or flexible finance plans tailored to your situation.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:36px;height:36px;background:var(--gold);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;flex-shrink:0;">4</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:4px;">Drive Away</div>
+              <div style="font-size:14px;color:var(--muted);">We handle all paperwork, transfer of ownership, and insurance referrals. You just drive.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700&q=80"
+             alt="Car showroom" style="border-radius:var(--radius-lg);width:100%;object-fit:cover;height:480px;">
+        <div style="position:absolute;bottom:-20px;left:-20px;background:var(--gold);padding:20px 24px;border-radius:var(--radius-lg);">
+          <div style="font-family:var(--font-display);font-size:36px;color:var(--black);line-height:1;">8+ Yrs</div>
+          <div style="font-size:12px;color:rgba(13,13,13,0.7);font-weight:500;">Trusted in Malawi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section-gap" style="background:var(--black-2);border-top:1px solid var(--border-lt);border-bottom:1px solid var(--border-lt);">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">Customer Stories</div>
+      <h2 class="section-heading">What Our <span>Clients Say</span></h2>
+      <div class="gold-divider center"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text" style="margin-top:12px;">
+          Bought a Land Cruiser V8 from MFERA last year. Couldn't believe the level of service — they drove me around Lilongwe for a test drive, handled all the paperwork, and even delivered the car to my office. Absolutely first class.
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">CK</div>
+          <div>
+            <div class="testi-name">Charles Kachingwe</div>
+            <div class="testi-role">Business Owner, Lilongwe</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text" style="margin-top:12px;">
+          The finance option made everything possible. I was worried about the upfront cost, but the team structured a plan I could actually afford. Now I'm driving a BMW X5 — something I thought was years away!
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">TM</div>
+          <div>
+            <div class="testi-name">Thandiwe Mwanza</div>
+            <div class="testi-role">Teacher, Blantyre</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text" style="margin-top:12px;">
+          I've bought two cars from MFERA now. Both times the vehicles were exactly as described — no hidden issues. The after-sale support on WhatsApp is brilliant. Genuinely the most trustworthy dealer I've ever dealt with.
+        </p>
+        <div class="testi-author">
+          <div class="testi-avatar">JB</div>
+          <div>
+            <div class="testi-name">James Banda</div>
+            <div class="testi-role">Doctor, Zomba</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="reviews.html" class="btn btn-outline reveal">Read More Reviews →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="section-gap">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h2 class="cta-banner-title">Ready to Find<br>Your Perfect Car?</h2>
+        <p class="cta-banner-sub">Talk to our team today — no pressure, just expert advice.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="inventory.html" class="btn btn-dark btn-lg">Browse Cars →</a>
+        <button class="btn btn-outline btn-lg" style="border-color:var(--black-2);color:var(--black);background:rgba(13,13,13,0.08);" onclick="waEnquire()">💬 WhatsApp Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  // Render 4 featured cars (those with badge)
+  const featured = CARS.filter(c => c.badge).slice(0, 4);
+  // fallback to first 4 if not enough
+  const toShow = featured.length >= 4 ? featured : CARS.slice(0, 4);
+  document.getElementById('featured-grid').innerHTML = toShow.map(c => renderCarCard(c)).join('');
+
+  function doSearch() {
+    const make  = document.getElementById('s-make').value;
+    const price = document.getElementById('s-price').value;
+    const params = new URLSearchParams();
+    if (make) params.set('make', make);
+    if (price) params.set('maxPrice', price);
+    location.href = 'inventory.html?' + params.toString();
+  }
+</script>
+</body>
+</html>

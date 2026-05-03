@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read customer reviews for MFERA AUTOHUB. Real stories from real Malawians who bought their dream car with us.">
+  <title>Customer Reviews | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 48px) 0 56px;
+      background: var(--black-2); border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .rating-summary {
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+      margin-top: 40px; flex-wrap: wrap;
+    }
+    .rating-big {
+      font-family: var(--font-display); font-size: 96px; color: var(--gold);
+      line-height: 1;
+    }
+    .rating-stars { font-size: 28px; letter-spacing: 4px; color: var(--gold); margin: 6px 0; }
+    .rating-count { font-size: 14px; color: var(--muted); }
+    .rating-bars { width: 240px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .bar-label { font-size: 12px; color: var(--muted); width: 28px; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 6px; background: var(--black-3); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+    .bar-pct { font-size: 11px; color: var(--muted); width: 32px; text-align: right; }
+
+    /* ---- Reviews Grid ---- */
+    .reviews-filter {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .filter-pill {
+      padding: 7px 16px; border: 1px solid var(--border);
+      border-radius: 20px; font-size: 13px; color: var(--muted);
+      background: none; cursor: pointer; transition: var(--transition);
+    }
+    .filter-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px 24px;
+    }
+    .review-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .review-author { display: flex; gap: 12px; align-items: center; }
+    .review-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 18px; color: var(--black); flex-shrink: 0;
+    }
+    .review-name { font-weight: 500; font-size: 14px; color: var(--ivory); }
+    .review-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .review-source { font-size: 11px; color: var(--muted); }
+    .review-stars { font-size: 14px; color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
+    .review-car { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+    .review-text { font-size: 14px; color: var(--ivory-2); line-height: 1.75; font-style: italic; }
+    .review-date { font-size: 11px; color: var(--muted); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-lt); }
+
+    /* ---- Submit Review ---- */
+    .submit-review-box {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 40px;
+      max-width: 640px; margin: 0 auto;
+    }
+    .star-selector { display: flex; gap: 8px; margin-bottom: 20px; }
+    .star-btn { font-size: 32px; cursor: pointer; color: var(--black-3); transition: color 0.15s; border: none; background: none; }
+    .star-btn.selected, .star-btn:hover { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .rating-summary { flex-direction: column; align-items: center; gap: 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" style="display:inline-flex;"><a href="index.html">Home</a> Reviews</div>
+    <div class="section-label" style="justify-content:center;">Verified Customers</div>
+    <h1 class="section-heading">Real <span>Stories</span></h1>
+    <div class="gold-divider center"></div>
+    <p style="color:var(--muted);max-width:440px;margin:16px auto 0;font-size:15px;">
+      Over 500 satisfied customers across Malawi. Here's what they say about their MFERA experience.
+    </p>
+
+    <div class="rating-summary">
+      <div>
+        <div class="rating-big">4.9</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">Based on 312 reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row">
+          <span class="bar-label">5★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:89%"></div></div>
+          <span class="bar-pct">89%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">4★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
+          <span class="bar-pct">8%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">3★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+          <span class="bar-pct">2%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+          <span class="bar-pct">1%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">1★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <span class="bar-pct">0%</span>
+        </div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-family:var(--font-display);font-size:28px;color:var(--ivory);margin-bottom:4px;">312 Reviews</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Across Google, Facebook & Direct</div>
+        <a href="https://g.page/r/mfera-autohub" target="_blank" class="btn btn-ghost btn-sm">Leave a Google Review ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reviews -->
+<section class="section-gap">
+  <div class="container">
+    <div class="reviews-filter">
+      <button class="filter-pill active" onclick="filterReviews('all',this)">All Reviews</button>
+      <button class="filter-pill" onclick="filterReviews('5',this)">5 Stars</button>
+      <button class="filter-pill" onclick="filterReviews('4',this)">4 Stars</button>
+      <button class="filter-pill" onclick="filterReviews('suv',this)">SUV / 4x4</button>
+      <button class="filter-pill" onclick="filterReviews('finance',this)">Finance</button>
+      <button class="filter-pill" onclick="filterReviews('sell',this)">Sold a Car</button>
+    </div>
+
+    <div class="reviews-grid" id="reviews-grid"></div>
+
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn btn-outline btn-lg" id="load-more-btn" onclick="loadMore()">Load More Reviews</button>
+    </div>
+  </div>
+</section>
+
+<!-- Submit Review -->
+<section class="section-gap" style="background:var(--black-2);border-top:1px solid var(--border-lt);">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="justify-content:center;">Share Your Experience</div>
+      <h2 class="section-heading">Leave a <span>Review</span></h2>
+      <div class="gold-divider center"></div>
+    </div>
+    <div class="submit-review-box reveal">
+      <div class="form-group">
+        <label class="form-label">Your Rating</label>
+        <div class="star-selector" id="star-sel">
+          <button class="star-btn" onclick="setStar(1)">★</button>
+          <button class="star-btn" onclick="setStar(2)">★</button>
+          <button class="star-btn" onclick="setStar(3)">★</button>
+          <button class="star-btn" onclick="setStar(4)">★</button>
+          <button class="star-btn" onclick="setStar(5)">★</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" placeholder="John Banda" id="r-name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vehicle Purchased</label>
+          <input class="form-input" placeholder="e.g. 2021 Land Cruiser" id="r-car">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Review</label>
+        <textarea class="form-textarea" placeholder="Tell others about your experience with MFERA AUTOHUB..." id="r-text" style="min-height:120px;"></textarea>
+      </div>
+      <button class="btn btn-gold btn-lg w-full" onclick="submitReview()">Submit Review via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+const ALL_REVIEWS = [
+  { name:'Charles Kachingwe', initials:'CK', loc:'Lilongwe', rating:5, car:'2021 Toyota Land Cruiser V8', tag:'suv', text:'Bought a Land Cruiser V8 from MFERA last year. Couldn\'t believe the level of service — they drove me around Lilongwe for a test drive, handled all the paperwork, and even delivered the car to my office. Absolutely first class.', date:'March 2025', source:'Google' },
+  { name:'Thandiwe Mwanza', initials:'TM', loc:'Blantyre', rating:5, car:'BMW X5 xDrive40i', tag:'finance', text:'The finance option made everything possible. I was worried about the upfront cost, but the team structured a plan I could actually afford. Now I\'m driving a BMW X5 — something I thought was years away!', date:'February 2025', source:'Facebook' },
+  { name:'James Banda', initials:'JB', loc:'Zomba', rating:5, car:'2020 Toyota Prado', tag:'suv', text:'I\'ve bought two cars from MFERA now. Both times the vehicles were exactly as described — no hidden issues. The after-sale support on WhatsApp is brilliant. Genuinely the most trustworthy dealer I\'ve ever dealt with.', date:'January 2025', source:'Google' },
+  { name:'Patricia Chirwa', initials:'PC', loc:'Mzuzu', rating:5, car:'2022 VW Tiguan', tag:'finance', text:'Getting finance through MFERA was so easy. Thandiwe at their office walked me through everything step by step. Within 3 days I was approved and drove home in my Tiguan. Brilliant service from start to finish.', date:'December 2024', source:'Direct' },
+  { name:'Samuel Phiri', initials:'SP', loc:'Lilongwe', rating:5, car:'Sold: 2019 Toyota Hilux', tag:'sell', text:'Sold my Hilux through MFERA. They gave me a fair price, came to collect it, and paid me the same day. No drama, no haggling for weeks. Would 100% use them again.', date:'November 2024', source:'Google' },
+  { name:'Mercy Gondwe', initials:'MG', loc:'Blantyre', rating:4, car:'2020 Mazda CX-5', tag:'suv', text:'Very happy with my Mazda CX-5. The team was professional and the inspection report gave me confidence. Took a day longer than expected to sort the paperwork but overall a great experience.', date:'October 2024', source:'Facebook' },
+  { name:'Frank Msiska', initials:'FM', loc:'Lilongwe', rating:5, car:'Mercedes GLE 350', tag:'suv', text:'I researched dealers across Malawi before choosing MFERA. Best decision I made. The car was immaculate, the price was right, and they even threw in a free tank of diesel. Highly recommended!', date:'September 2024', source:'Google' },
+  { name:'Alice Tembo', initials:'AT', loc:'Kasungu', rating:5, car:'2019 Toyota Prado', tag:'finance', text:'Coming from Kasungu I was worried about travelling to Lilongwe only to be disappointed. MFERA sent me a full video walkthrough of the car before I came. When I arrived everything was exactly as shown. Professional and trustworthy.', date:'August 2024', source:'Google' },
+  { name:'David Nyirenda', initials:'DN', loc:'Lilongwe', rating:5, car:'Land Rover Defender 110', tag:'suv', text:'The Defender I bought is exceptional and so was the buying experience. Grace in sales knew every detail about the car. MFERA clearly trains their team well. This is the standard every dealership should aspire to.', date:'July 2024', source:'Google' },
+  { name:'Rose Chitaya', initials:'RC', loc:'Zomba', rating:5, car:'Sold: 2018 Toyota Corolla', tag:'sell', text:'Sold my Corolla to MFERA in under a week. The valuation was honest and fair — actually higher than I expected. Payment was done by bank transfer same afternoon. Couldn\'t be happier.', date:'June 2024', source:'Facebook' },
+  { name:'Brian Kalua', initials:'BK', loc:'Lilongwe', rating:5, car:'2022 BMW X5', tag:'suv', text:'First time buying a luxury car and I was nervous. MFERA made it completely stress-free. They even let me take the car for an independent mechanic check before I committed. That level of transparency is rare.', date:'May 2024', source:'Google' },
+  { name:'Esther Mhango', initials:'EM', loc:'Blantyre', rating:4, car:'2020 Toyota Hilux Revo', tag:'suv', text:'Really good experience overall. The Hilux was well-priced and in great condition. My only feedback would be to improve the showroom waiting area — but the staff were fantastic and very knowledgeable.', date:'April 2024', source:'Direct' },
+];
+
+let showing = 6;
+let activeFilter = 'all';
+
+function renderReviews(filter, count) {
+  const filtered = filter === 'all' ? ALL_REVIEWS
+    : filter === '5' ? ALL_REVIEWS.filter(r => r.rating === 5)
+    : filter === '4' ? ALL_REVIEWS.filter(r => r.rating <= 4)
+    : ALL_REVIEWS.filter(r => r.tag === filter);
+
+  const visible = filtered.slice(0, count);
+
+  document.getElementById('reviews-grid').innerHTML = visible.map(r => `
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="review-author">
+          <div class="review-avatar">${r.initials}</div>
+          <div>
+            <div class="review-name">${r.name}</div>
+            <div class="review-loc">📍 ${r.loc}</div>
+          </div>
+        </div>
+        <div class="review-source">${r.source}</div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <div class="review-car">${r.car}</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-date">${r.date}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('load-more-btn').style.display = count >= filtered.length ? 'none' : 'inline-flex';
+}
+
+function filterReviews(filter, el) {
+  activeFilter = filter; showing = 6;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderReviews(filter, showing);
+}
+
+function loadMore() { showing += 6; renderReviews(activeFilter, showing); }
+
+// Star selector
+let selectedStar = 0;
+function setStar(n) {
+  selectedStar = n;
+  document.querySelectorAll('.star-btn').forEach((b,i) => b.classList.toggle('selected', i < n));
+}
+
+function submitReview() {
+  const name = document.getElementById('r-name').value.trim();
+  const car  = document.getElementById('r-car').value.trim();
+  const text = document.getElementById('r-text').value.trim();
+  if (!name || !text || !selectedStar) { alert('Please fill in your name, rating, and review.'); return; }
+  const stars = '★'.repeat(selectedStar) + '☆'.repeat(5-selectedStar);
+  const msg = `Hello MFERA AUTOHUB! I'd like to submit a review.\n\n${stars}\n👤 Name: ${name}${car ? '\n🚗 Vehicle: ' + car : ''}\n\n"${text}"\n\nThank you for the great service!`;
+  window.open('https://wa.me/265999000000?text=' + encodeURIComponent(msg), '_blank');
+}
+
+renderReviews('all', showing);
+</script>
+</body>
+</html>

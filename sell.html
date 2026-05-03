@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sell your car fast with MFERA AUTOHUB. Get a free valuation and cash offer within 24 hours. Based in Lilongwe, Malawi.">
+  <title>Sell Your Car | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 48px) 0 56px;
+      background: var(--black-2);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::after {
+      content: 'SELL'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 240px; color: rgba(201,168,76,0.04);
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+
+    .sell-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 40px;
+      padding: 60px 0 80px;
+      align-items: start;
+    }
+
+    /* ---- Steps ---- */
+    .steps-row {
+      display: flex; gap: 0;
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px 28px;
+      margin-bottom: 36px; flex-wrap: wrap; gap: 20px;
+    }
+    .step-item { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 160px; }
+    .step-num {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--gold); color: var(--black);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 18px;
+    }
+    .step-info-title { font-size: 14px; font-weight: 500; color: var(--ivory); margin-bottom: 2px; }
+    .step-info-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ---- Form Card ---- */
+    .form-card {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px;
+    }
+    .form-card-heading { font-family: var(--font-display); font-size: 28px; color: var(--ivory); margin-bottom: 6px; }
+    .form-card-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ---- Progress Bar ---- */
+    .form-progress { display: flex; gap: 8px; margin-bottom: 28px; }
+    .progress-dot {
+      height: 4px; flex: 1; border-radius: 2px;
+      background: var(--black-3); transition: background 0.3s;
+    }
+    .progress-dot.done { background: var(--gold); }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+
+    /* ---- Sidebar ---- */
+    .sidebar-info { position: sticky; top: calc(var(--nav-h) + 20px); }
+
+    .info-card {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px; margin-bottom: 16px;
+    }
+    .info-heading { font-family: var(--font-display); font-size: 22px; color: var(--ivory); margin-bottom: 16px; }
+    .info-list { display: flex; flex-direction: column; gap: 14px; }
+    .info-item { display: flex; gap: 12px; align-items: flex-start; }
+    .info-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .info-text-title { font-size: 13px; font-weight: 500; color: var(--ivory); margin-bottom: 2px; }
+    .info-text-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .gold-promo {
+      background: var(--gold); border-radius: var(--radius-lg);
+      padding: 28px; text-align: center;
+    }
+    .gold-promo-title { font-family: var(--font-display); font-size: 28px; color: var(--black); margin-bottom: 6px; }
+    .gold-promo-desc { font-size: 13px; color: rgba(13,13,13,0.7); margin-bottom: 16px; line-height: 1.6; }
+
+    /* ---- Success State ---- */
+    .success-state { display: none; text-align: center; padding: 48px 24px; }
+    .success-icon { font-size: 72px; margin-bottom: 20px; }
+    .success-title { font-family: var(--font-display); font-size: 36px; color: var(--gold); margin-bottom: 12px; }
+    .success-msg { font-size: 15px; color: var(--muted); max-width: 380px; margin: 0 auto 28px; line-height: 1.75; }
+
+    @media (max-width: 900px) {
+      .sell-layout { grid-template-columns: 1fr; }
+      .sidebar-info { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> Sell Your Car</div>
+    <div class="section-label">Quick & Easy</div>
+    <h1 class="section-heading">Sell Your Car <span>Today</span></h1>
+    <div class="gold-divider"></div>
+    <p style="color:var(--muted);max-width:480px;margin-top:16px;font-size:15px;">
+      Get a free valuation, cash offer within 24 hours, and same-week payment. No hassle. No hidden fees.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sell-layout">
+    <!-- Left: Form -->
+    <div>
+      <!-- Steps -->
+      <div class="steps-row reveal">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-info-title">Fill the Form</div>
+            <div class="step-info-desc">Tell us about your car — takes under 3 minutes.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-info-title">Get Valued</div>
+            <div class="step-info-desc">We'll call with a cash offer within 24 hours.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-info-title">Get Paid</div>
+            <div class="step-info-desc">Agree the price, we collect — you get paid same day.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-step form -->
+      <div class="form-card reveal">
+        <!-- Progress -->
+        <div class="form-progress">
+          <div class="progress-dot done" id="p1"></div>
+          <div class="progress-dot" id="p2"></div>
+          <div class="progress-dot" id="p3"></div>
+        </div>
+
+        <!-- Step 1: Vehicle Info -->
+        <div class="form-step active" id="step1">
+          <div class="form-card-heading">Your Vehicle</div>
+          <div class="form-card-sub">Step 1 of 3 — Tell us what you're selling</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Make *</label>
+              <select class="form-select" id="v-make">
+                <option value="">Select make</option>
+                <option>Toyota</option><option>BMW</option><option>Mercedes-Benz</option>
+                <option>Land Rover</option><option>Volkswagen</option><option>Mazda</option>
+                <option>Ford</option><option>Nissan</option><option>Honda</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Model *</label>
+              <input class="form-input" placeholder="e.g. Land Cruiser" id="v-model">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Year *</label>
+              <select class="form-select" id="v-year">
+                <option value="">Select year</option>
+                ${Array.from({length:20},(_,i)=>2025-i).map(y=>`<option>${y}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mileage (km) *</label>
+              <input class="form-input" type="number" placeholder="e.g. 65000" id="v-mileage">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Fuel Type</label>
+              <select class="form-select" id="v-fuel">
+                <option>Diesel</option><option>Petrol</option><option>Hybrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Transmission</label>
+              <select class="form-select" id="v-trans">
+                <option>Automatic</option><option>Manual</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Colour</label>
+            <input class="form-input" placeholder="e.g. White, Silver, Black" id="v-color">
+          </div>
+          <button class="btn btn-gold btn-lg" style="width:100%;margin-top:8px;" onclick="goStep(2)">Continue →</button>
+        </div>
+
+        <!-- Step 2: Condition -->
+        <div class="form-step" id="step2">
+          <div class="form-card-heading">Vehicle Condition</div>
+          <div class="form-card-sub">Step 2 of 3 — Help us give you the best offer</div>
+
+          <div class="form-group">
+            <label class="form-label">Overall Condition *</label>
+            <select class="form-select" id="v-condition">
+              <option value="">Select condition</option>
+              <option>Excellent — Like new, no visible faults</option>
+              <option>Good — Minor wear, fully functional</option>
+              <option>Fair — Some cosmetic issues, drives fine</option>
+              <option>Poor — Mechanical or major cosmetic issues</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service History</label>
+            <select class="form-select" id="v-history">
+              <option>Full service history available</option>
+              <option>Partial service history</option>
+              <option>No service history</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Outstanding Finance?</label>
+            <select class="form-select" id="v-finance">
+              <option>No — fully owned</option>
+              <option>Yes — still paying finance</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Asking Price (MWK) — Optional</label>
+            <input class="form-input" type="number" placeholder="e.g. 18000000" id="v-askprice">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Notes</label>
+            <textarea class="form-textarea" placeholder="Any extras, mods, faults, or anything else we should know..." id="v-notes"></textarea>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-outline btn-lg" style="flex:1;" onclick="goStep(1)">← Back</button>
+            <button class="btn btn-gold btn-lg" style="flex:2;" onclick="goStep(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Contact -->
+        <div class="form-step" id="step3">
+          <div class="form-card-heading">Your Details</div>
+          <div class="form-card-sub">Step 3 of 3 — We'll contact you with your offer</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input class="form-input" placeholder="First name" id="c-fname">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input class="form-input" placeholder="Last name" id="c-lname">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp *</label>
+            <input class="form-input" placeholder="+265 999 000 000" id="c-phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="your@email.com" id="c-email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Best Time to Call</label>
+            <select class="form-select" id="c-time">
+              <option>Morning (7am – 12pm)</option>
+              <option>Afternoon (12pm – 5pm)</option>
+              <option>Evening (5pm – 7pm)</option>
+              <option>Any time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location / District</label>
+            <select class="form-select" id="c-location">
+              <option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option>
+              <option>Zomba</option><option>Kasungu</option><option>Other</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-outline btn-lg" style="flex:1;" onclick="goStep(2)">← Back</button>
+            <button class="btn btn-gold btn-lg" style="flex:2;" onclick="submitForm()">Submit Valuation →</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="success-state" id="success-state">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">Request Received!</div>
+          <p class="success-msg">Thank you! Our team will review your details and contact you within 24 hours with a cash offer. Watch your phone!</p>
+          <button class="btn btn-gold btn-lg" onclick="waEnquire()">💬 Chat with Us on WhatsApp</button>
+          <br><br>
+          <a href="inventory.html" class="btn btn-outline">Browse Our Cars →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="sidebar-info">
+      <div class="gold-promo">
+        <div class="gold-promo-title">Free Valuation</div>
+        <div class="gold-promo-desc">No obligation. No hidden costs. Just an honest offer for your vehicle within 24 hours.</div>
+        <div style="font-family:var(--font-display);font-size:48px;color:var(--black);line-height:1;">24 hrs</div>
+        <div style="font-size:12px;color:rgba(13,13,13,0.6);margin-top:4px;">Average response time</div>
+      </div>
+
+      <div class="info-card" style="margin-top:16px;">
+        <div class="info-heading">Why Sell With Us?</div>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">💵</div>
+            <div>
+              <div class="info-text-title">Best Market Price</div>
+              <div class="info-text-desc">We track Malawi's used car market daily to give you competitive, fair valuations.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⚡</div>
+            <div>
+              <div class="info-text-title">Same-Day Payment</div>
+              <div class="info-text-desc">Once you accept our offer, we transfer payment on the same day — no delays.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📋</div>
+            <div>
+              <div class="info-text-title">We Handle Paperwork</div>
+              <div class="info-text-desc">Transfer of ownership, MRA paperwork, and all formalities are handled by us.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🚗</div>
+            <div>
+              <div class="info-text-title">Free Collection</div>
+              <div class="info-text-desc">We'll come to you anywhere in Lilongwe or within 50km. No transport costs.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🔒</div>
+            <div>
+              <div class="info-text-title">Secure & Confidential</div>
+              <div class="info-text-desc">Your details and vehicle information are kept strictly private at all times.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-heading">Documents Needed</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;font-size:13px;color:var(--ivory-2);align-items:center;">
+            <span style="color:var(--gold);font-weight:700;">✓</span> Vehicle logbook / title
+          </div>
+          <div style="display:flex;gap:10px;font-size:13px;color:var(--ivory-2);align-items:center;">
+            <span style="color:var(--gold);font-weight:700;">✓</span> National ID (passport or driver's licence)
+          </div>
+          <div style="display:flex;gap:10px;font-size:13px;color:var(--ivory-2);align-items:center;">
+            <span style="color:var(--gold);font-weight:700;">✓</span> Valid road licence
+          </div>
+          <div style="display:flex;gap:10px;font-size:13px;color:var(--ivory-2);align-items:center;">
+            <span style="color:var(--gold);font-weight:700;">✓</span> Service records (if available)
+          </div>
+          <div style="display:flex;gap:10px;font-size:13px;color:var(--ivory-2);align-items:center;">
+            <span style="color:var(--gold);font-weight:700;">✓</span> All sets of keys
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  let currentStep = 1;
+
+  function goStep(n) {
+    // Validate before moving forward
+    if (n > currentStep) {
+      if (currentStep === 1) {
+        if (!document.getElementById('v-make').value || !document.getElementById('v-model').value.trim() || !document.getElementById('v-year').value) {
+          alert('Please fill in Make, Model, and Year before continuing.'); return;
+        }
+      }
+      if (currentStep === 2) {
+        if (!document.getElementById('v-condition').value) {
+          alert('Please select the vehicle condition.'); return;
+        }
+      }
+    }
+
+    document.getElementById('step' + currentStep).classList.remove('active');
+    document.getElementById('step' + n).classList.add('active');
+    currentStep = n;
+
+    // Update progress
+    [1,2,3].forEach(i => {
+      document.getElementById('p' + i).classList.toggle('done', i <= n);
+    });
+  }
+
+  function submitForm() {
+    const fname = document.getElementById('c-fname').value.trim();
+    const phone = document.getElementById('c-phone').value.trim();
+    if (!fname || !phone) { alert('Please enter your name and phone number.'); return; }
+
+    const make  = document.getElementById('v-make').value;
+    const model = document.getElementById('v-model').value;
+    const year  = document.getElementById('v-year').value;
+    const km    = document.getElementById('v-mileage').value;
+    const cond  = document.getElementById('v-condition').value;
+    const ask   = document.getElementById('v-askprice').value;
+    const notes = document.getElementById('v-notes').value;
+    const loc   = document.getElementById('c-location').value;
+
+    const msg = `Hello MFERA AUTOHUB! I'd like to sell my car.\n\n🚗 *Vehicle Details:*\n• ${year} ${make} ${model}\n• Mileage: ${parseInt(km||0).toLocaleString()} km\n• Condition: ${cond}\n• Fuel: ${document.getElementById('v-fuel').value}\n• Transmission: ${document.getElementById('v-trans').value}\n• Colour: ${document.getElementById('v-color').value||'Not specified'}\n${ask ? `• Asking Price: MWK ${parseInt(ask).toLocaleString()}\n` : ''}${notes ? `• Notes: ${notes}\n` : ''}\n👤 *My Details:*\n• Name: ${fname} ${document.getElementById('c-lname').value}\n• Phone: ${phone}\n• Location: ${loc}\n• Best time to call: ${document.getElementById('c-time').value}\n\nPlease get back to me with a valuation!`;
+
+    // Show success
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('success-state').style.display = 'block';
+    [1,2,3].forEach(i => document.getElementById('p'+i).classList.add('done'));
+
+    // Open WhatsApp after short delay
+    setTimeout(() => window.open('https://wa.me/265999000000?text=' + encodeURIComponent(msg), '_blank'), 600);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Detail | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .detail-wrap { padding-top: var(--nav-h); }
+
+    /* ---- Gallery ---- */
+    .gallery { position: relative; background: var(--black-2); }
+    .gallery-main {
+      width: 100%; height: 520px; object-fit: cover;
+      cursor: zoom-in;
+    }
+    .gallery-thumbs {
+      display: flex; gap: 8px; padding: 12px 20px;
+      overflow-x: auto; background: var(--black-3);
+    }
+    .gallery-thumb {
+      width: 90px; height: 60px; flex-shrink: 0;
+      object-fit: cover; border-radius: var(--radius);
+      border: 2px solid transparent; cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-thumb.active, .gallery-thumb:hover { border-color: var(--gold); }
+
+    /* ---- Layout ---- */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 40px;
+      padding: 40px 0 80px;
+    }
+
+    /* ---- Car Header ---- */
+    .car-header { margin-bottom: 28px; }
+    .car-make-badge { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 500; margin-bottom: 6px; }
+    .car-full-name { font-family: var(--font-display); font-size: clamp(32px,5vw,52px); color: var(--ivory); line-height: 1; }
+    .car-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+    .car-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+
+    /* ---- Specs Grid ---- */
+    .specs-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin: 28px 0;
+    }
+    .spec-box {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .spec-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .spec-value { font-size: 15px; font-weight: 500; color: var(--ivory); }
+
+    /* ---- Features ---- */
+    .features-list {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 10px;
+      margin: 20px 0;
+    }
+    .feature-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ivory-2); }
+    .feature-item::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+    /* ---- Sticky CTA Sidebar ---- */
+    .sidebar-sticky { position: sticky; top: calc(var(--nav-h) + 20px); }
+
+    .price-box {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .big-price {
+      font-family: var(--font-display); font-size: 42px;
+      color: var(--gold-lt); line-height: 1;
+    }
+    .price-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .monthly-est { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-lt); }
+    .monthly-est-label { font-size: 12px; color: var(--muted); }
+    .monthly-est-val { font-family: var(--font-display); font-size: 24px; color: var(--ivory); }
+
+    .enquiry-box {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .enquiry-heading { font-family: var(--font-display); font-size: 20px; color: var(--ivory); margin-bottom: 18px; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    /* ---- Trust Bar ---- */
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 12px; margin-top: 16px;
+    }
+    .mini-trust {
+      text-align: center; padding: 12px 8px;
+      background: var(--black-3); border-radius: var(--radius);
+      font-size: 11px; color: var(--muted); line-height: 1.5;
+    }
+    .mini-trust span { display: block; font-size: 20px; margin-bottom: 4px; }
+
+    /* ---- Section Tabs ---- */
+    .detail-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .detail-tab {
+      padding: 12px 20px; font-size: 14px; font-weight: 500;
+      color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+      background: none; border-top: none; border-left: none; border-right: none;
+      transition: var(--transition);
+    }
+    .detail-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ---- Similar Cars ---- */
+    .similar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 20px; }
+
+    /* ---- Sticky Bottom Bar (mobile) ---- */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 700;
+      background: var(--black-2);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      flex-direction: column; gap: 8px;
+    }
+    .mobile-price { font-family: var(--font-display); font-size: 22px; color: var(--gold-lt); }
+    .mobile-btns { display: flex; gap: 8px; }
+    .mobile-btns .btn { flex: 1; }
+
+    @media (max-width: 900px) {
+      .detail-layout { grid-template-columns: 1fr; }
+      .sidebar-sticky { position: static; }
+      .price-box, .enquiry-box { display: none; }
+      .mobile-cta-bar { display: flex; }
+      .gallery-main { height: 280px; }
+      .specs-grid { grid-template-columns: repeat(2,1fr); }
+      .features-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="detail-wrap">
+  <!-- Gallery -->
+  <div class="gallery">
+    <img class="gallery-main" id="main-img" src="" alt="Vehicle">
+    <div class="gallery-thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="container">
+    <div style="padding-top:14px;margin-bottom:4px;" class="breadcrumb">
+      <a href="index.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <span id="bc-name">Vehicle</span>
+    </div>
+    <div class="detail-layout">
+      <!-- Left -->
+      <div>
+        <div class="car-header">
+          <div class="car-make-badge" id="car-make"></div>
+          <h1 class="car-full-name" id="car-name"></h1>
+          <div class="car-meta" id="car-meta"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="detail-tabs">
+          <button class="detail-tab active" onclick="showTab('overview')">Overview</button>
+          <button class="detail-tab" onclick="showTab('specs')">Specifications</button>
+          <button class="detail-tab" onclick="showTab('features')">Features</button>
+        </div>
+
+        <!-- Overview -->
+        <div class="tab-content active" id="tab-overview">
+          <p id="car-desc" style="font-size:15px;color:var(--ivory-2);line-height:1.8;margin-bottom:24px;"></p>
+          <div class="specs-grid" id="specs-quick"></div>
+        </div>
+
+        <!-- Specs -->
+        <div class="tab-content" id="tab-specs">
+          <table style="width:100%;border-collapse:collapse;">
+            <tbody id="specs-table"></tbody>
+          </table>
+        </div>
+
+        <!-- Features -->
+        <div class="tab-content" id="tab-features">
+          <h3 style="font-family:var(--font-display);font-size:22px;color:var(--ivory);margin-bottom:16px;">Included Features</h3>
+          <div class="features-list" id="features-list"></div>
+        </div>
+
+        <!-- Trust Row -->
+        <div class="trust-row" style="margin-top:32px;">
+          <div class="mini-trust"><span>🔍</span>Inspection<br>Certified</div>
+          <div class="mini-trust"><span>🛡️</span>Warranty<br>Available</div>
+          <div class="mini-trust"><span>🔄</span>7-Day<br>Return Policy</div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="sidebar-sticky">
+        <div class="price-box">
+          <div class="big-price" id="car-price"></div>
+          <div class="price-note">Negotiable · Transfer fees included</div>
+          <div class="monthly-est">
+            <div class="monthly-est-label">Estimated monthly payment (36 mo)</div>
+            <div class="monthly-est-val" id="monthly-est"></div>
+          </div>
+          <a href="finance.html" style="display:block;font-size:12px;color:var(--gold);margin-top:8px;">Calculate your own payment →</a>
+        </div>
+
+        <div class="enquiry-box">
+          <div class="enquiry-heading">Enquire About This Car</div>
+          <div class="form-group">
+            <input class="form-input" placeholder="Your name" id="eq-name">
+          </div>
+          <div class="form-group">
+            <input class="form-input" placeholder="Phone / WhatsApp" id="eq-phone">
+          </div>
+          <div class="form-group">
+            <textarea class="form-textarea" placeholder="Any questions or specific requirements?" id="eq-msg" style="min-height:80px;"></textarea>
+          </div>
+          <div class="cta-stack">
+            <button class="btn btn-gold w-full" onclick="sendEnquiry()">Send Enquiry</button>
+            <button class="btn btn-ghost w-full" onclick="waThisCar()">💬 WhatsApp Directly</button>
+            <a href="tel:+265999000000" class="btn btn-outline w-full" style="text-align:center;">📞 Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Similar Cars -->
+    <div style="padding-bottom:80px;">
+      <div class="section-label">You May Also Like</div>
+      <h2 class="section-heading" style="margin-bottom:28px;">Similar <span>Vehicles</span></h2>
+      <div class="similar-grid" id="similar-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Sticky Bar -->
+<div class="mobile-cta-bar">
+  <div class="mobile-price" id="mob-price"></div>
+  <div class="mobile-btns">
+    <button class="btn btn-gold" onclick="waThisCar()">💬 WhatsApp</button>
+    <a href="tel:+265999000000" class="btn btn-outline">📞 Call</a>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  const carId = parseInt(new URLSearchParams(location.search).get('id')) || 1;
+  const car = CARS.find(c => c.id === carId) || CARS[0];
+
+  // Set page title
+  document.title = `${car.year} ${car.make} ${car.model} | MFERA AUTOHUB`;
+
+  // Gallery
+  const mainImg = document.getElementById('main-img');
+  mainImg.src = car.images[0]; mainImg.alt = `${car.year} ${car.make} ${car.model}`;
+  document.getElementById('thumbs').innerHTML = car.images.map((src,i) =>
+    `<img class="gallery-thumb${i===0?' active':''}" src="${src}" alt="Photo ${i+1}" onclick="switchImg(this,'${src}')">`
+  ).join('');
+
+  function switchImg(el, src) {
+    mainImg.src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Header
+  document.getElementById('car-make').textContent = car.make;
+  document.getElementById('car-name').textContent = `${car.year} ${car.model}`;
+  document.getElementById('bc-name').textContent = `${car.year} ${car.make} ${car.model}`;
+  document.getElementById('car-meta').innerHTML = `
+    <div class="car-meta-item">📅 ${car.year}</div>
+    <div class="car-meta-item">⛽ ${car.fuel}</div>
+    <div class="car-meta-item">🔄 ${car.transmission}</div>
+    <div class="car-meta-item">🛣️ ${car.mileage.toLocaleString()} km</div>
+    <div class="car-meta-item">🎨 ${car.color}</div>
+    <div class="car-meta-item">👥 ${car.seats} Seats</div>
+  `;
+
+  // Price
+  document.getElementById('car-price').textContent = formatPrice(car.price);
+  document.getElementById('mob-price').textContent = formatPrice(car.price);
+  const mo = calcMonthlyPayment(car.price, car.price * 0.3, 18, 36);
+  document.getElementById('monthly-est').textContent = formatPrice(Math.round(mo)) + '/mo';
+
+  // Description
+  document.getElementById('car-desc').textContent = car.desc;
+
+  // Quick specs
+  document.getElementById('specs-quick').innerHTML = [
+    ['Engine', car.engine], ['Fuel', car.fuel], ['Transmission', car.transmission],
+    ['Year', car.year], ['Mileage', car.mileage.toLocaleString() + ' km'], ['Seats', car.seats + ' Seater'],
+  ].map(([l,v]) => `<div class="spec-box"><div class="spec-label">${l}</div><div class="spec-value">${v}</div></div>`).join('');
+
+  // Full specs table
+  document.getElementById('specs-table').innerHTML = [
+    ['Make', car.make], ['Model', car.model], ['Year', car.year],
+    ['Engine', car.engine], ['Fuel Type', car.fuel], ['Transmission', car.transmission],
+    ['Mileage', car.mileage.toLocaleString() + ' km'], ['Colour', car.color],
+    ['Seats', car.seats], ['Condition', 'Pre-Owned / Inspected'],
+  ].map(([l,v],i) =>
+    `<tr style="background:${i%2===0?'var(--black-2)':'transparent'};"><td style="padding:12px 16px;font-size:13px;color:var(--muted);width:40%;">${l}</td><td style="padding:12px 16px;font-size:13px;color:var(--ivory);font-weight:500;">${v}</td></tr>`
+  ).join('');
+
+  // Features
+  document.getElementById('features-list').innerHTML = car.features.map(f =>
+    `<div class="feature-item">${f}</div>`
+  ).join('');
+
+  // Similar cars (same make or similar price)
+  const similar = CARS.filter(c => c.id !== car.id).sort(() => Math.random()-0.5).slice(0,3);
+  document.getElementById('similar-grid').innerHTML = similar.map(c => renderCarCard(c)).join('');
+
+  // Tabs
+  function showTab(name) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function waThisCar() { waEnquire(`${car.year} ${car.make} ${car.model}`); }
+
+  function sendEnquiry() {
+    const name = document.getElementById('eq-name').value.trim();
+    const phone = document.getElementById('eq-phone').value.trim();
+    const msg = document.getElementById('eq-msg').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const text = `Hello MFERA AUTOHUB! My name is ${name}.\n\nI'm enquiring about the *${car.year} ${car.make} ${car.model}* (MWK ${car.price.toLocaleString()}).\n\n${msg || 'Is it still available?'}\n\nPhone: ${phone}`;
+    window.open('https://wa.me/265999000000?text=' + encodeURIComponent(text), '_blank');
+  }
+</script>
+</body>
+</html>

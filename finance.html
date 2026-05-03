@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your monthly car payments with MFERA AUTOHUB's finance calculator. Flexible plans for Malawi.">
+  <title>Finance Calculator | MFERA AUTOHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      background: var(--black-2);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--nav-h) + 40px) 0 48px;
+      text-align: center;
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 60px 0 80px;
+      align-items: start;
+    }
+
+    /* ---- Calculator Panel ---- */
+    .calc-panel {
+      background: var(--black-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .calc-heading {
+      font-family: var(--font-display);
+      font-size: 28px; color: var(--ivory);
+      margin-bottom: 28px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-lt);
+    }
+    .calc-field { margin-bottom: 28px; }
+    .calc-field-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .calc-field-label { font-size: 13px; font-weight: 500; color: var(--ivory-3); }
+    .calc-field-val { font-family: var(--font-display); font-size: 20px; color: var(--gold); }
+
+    /* ---- Result Panel ---- */
+    .result-panel {
+      position: sticky; top: calc(var(--nav-h) + 20px);
+    }
+
+    .result-card {
+      background: var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .result-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(13,13,13,0.6); font-weight: 500; }
+    .result-amount {
+      font-family: var(--font-display);
+      font-size: 64px; color: var(--black);
+      line-height: 1; margin: 8px 0 4px;
+    }
+    .result-sub { font-size: 13px; color: rgba(13,13,13,0.65); }
+
+    .result-breakdown {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      margin-bottom: 20px;
+    }
+    .breakdown-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid var(--border-lt);
+      font-size: 14px;
+    }
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-row .lbl { color: var(--muted); }
+    .breakdown-row .val { color: var(--ivory); font-weight: 500; }
+    .breakdown-row.total .lbl { color: var(--gold); font-weight: 500; }
+    .breakdown-row.total .val { color: var(--gold); font-family: var(--font-display); font-size: 18px; }
+
+    /* ---- Lead Form ---- */
+    .lead-form-box {
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
+    }
+    .lead-heading { font-family: var(--font-display); font-size: 24px; color: var(--ivory); margin-bottom: 8px; }
+    .lead-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    /* ---- FAQ ---- */
+    .faq-item {
+      border-bottom: 1px solid var(--border-lt); padding: 20px 0; cursor: pointer;
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; font-weight: 500; color: var(--ivory);
+    }
+    .faq-q .icon { color: var(--gold); font-size: 20px; transition: var(--transition); }
+    .faq-a { font-size: 14px; color: var(--muted); line-height: 1.75; margin-top: 12px; display: none; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .icon { transform: rotate(45deg); }
+
+    /* ---- Term Buttons ---- */
+    .term-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .term-btn {
+      padding: 8px 18px; border: 1px solid var(--border);
+      border-radius: 20px; font-size: 13px; color: var(--muted);
+      background: none; cursor: pointer; transition: var(--transition);
+    }
+    .term-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+      .result-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">No Obligation</div>
+    <h1 class="section-heading">Finance <span>Calculator</span></h1>
+    <div class="gold-divider center"></div>
+    <p style="color:var(--muted);max-width:460px;margin:16px auto 0;font-size:15px;">
+      Estimate your monthly payment in seconds. Adjust deposit, loan term, and interest rate to find a plan that works for you.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="calc-layout">
+    <!-- Calculator Inputs -->
+    <div class="calc-panel">
+      <div class="calc-heading">Adjust Your Plan</div>
+
+      <div class="calc-field">
+        <div class="calc-field-header">
+          <label class="calc-field-label">Vehicle Price</label>
+          <span class="calc-field-val" id="price-val">MWK 35M</span>
+        </div>
+        <input type="range" id="price-slider" min="5000000" max="70000000" step="500000" value="35000000" oninput="calc()">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;">
+          <span>MWK 5M</span><span>MWK 70M</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <div class="calc-field-header">
+          <label class="calc-field-label">Deposit / Down Payment</label>
+          <span class="calc-field-val" id="deposit-val">MWK 7M (20%)</span>
+        </div>
+        <input type="range" id="deposit-slider" min="10" max="60" step="5" value="20" oninput="calc()">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;">
+          <span>10%</span><span>60%</span>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <div class="calc-field-header">
+          <label class="calc-field-label">Loan Term</label>
+          <span class="calc-field-val" id="term-val">24 months</span>
+        </div>
+        <div class="term-btns" id="term-btns">
+          <button class="term-btn" onclick="setTerm(12)">12 mo</button>
+          <button class="term-btn active" onclick="setTerm(24)">24 mo</button>
+          <button class="term-btn" onclick="setTerm(36)">36 mo</button>
+          <button class="term-btn" onclick="setTerm(48)">48 mo</button>
+          <button class="term-btn" onclick="setTerm(60)">60 mo</button>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <div class="calc-field-header">
+          <label class="calc-field-label">Annual Interest Rate</label>
+          <span class="calc-field-val" id="rate-val">18%</span>
+        </div>
+        <input type="range" id="rate-slider" min="10" max="30" step="0.5" value="18" oninput="calc()">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;">
+          <span>10%</span><span>30%</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);border-radius:var(--radius);padding:14px;font-size:13px;color:var(--muted);margin-top:4px;">
+        💡 These are estimates only. Final rates are subject to credit assessment. Contact us for a personalised quote.
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="result-panel">
+      <div class="result-card">
+        <div class="result-label">Monthly Payment</div>
+        <div class="result-amount" id="monthly-payment">—</div>
+        <div class="result-sub">Estimated for your selected plan</div>
+      </div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-row">
+          <span class="lbl">Vehicle Price</span>
+          <span class="val" id="br-price">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="lbl">Deposit (Down Payment)</span>
+          <span class="val" id="br-deposit">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="lbl">Amount Financed</span>
+          <span class="val" id="br-principal">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="lbl">Loan Term</span>
+          <span class="val" id="br-term">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="lbl">Interest Rate</span>
+          <span class="val" id="br-rate">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="lbl">Total Interest</span>
+          <span class="val" id="br-interest">—</span>
+        </div>
+        <div class="breakdown-row total">
+          <span class="lbl">Total Repayable</span>
+          <span class="val" id="br-total">—</span>
+        </div>
+      </div>
+
+      <div class="lead-form-box">
+        <div class="lead-heading">Get a Formal Quote</div>
+        <div class="lead-sub">Send us your calculation and we'll get back with real rates and a tailored finance plan.</div>
+        <div class="form-group">
+          <input class="form-input" placeholder="Your full name" id="f-name">
+        </div>
+        <div class="form-group">
+          <input class="form-input" placeholder="Phone / WhatsApp" id="f-phone">
+        </div>
+        <div class="form-group">
+          <select class="form-select" id="f-car">
+            <option value="">Which car are you interested in?</option>
+            ${typeof CARS !== 'undefined' ? '' : ''}
+          </select>
+        </div>
+        <button class="btn btn-gold w-full" onclick="submitQuote()">Request Finance Quote →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div style="max-width:700px;margin:0 auto 80px;">
+    <div class="text-center" style="margin-bottom:40px;">
+      <div class="section-label" style="justify-content:center;">Questions</div>
+      <h2 class="section-heading">Finance <span>FAQs</span></h2>
+      <div class="gold-divider center"></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">What deposit do I need? <span class="icon">+</span></div>
+      <div class="faq-a">Typically we require a minimum 20–30% deposit depending on the vehicle and your credit profile. A larger deposit means a lower monthly payment and less interest over the life of the loan.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">How long does finance approval take? <span class="icon">+</span></div>
+      <div class="faq-a">We can usually get you a finance decision within 24–48 hours once we receive your documents. Required documents include: national ID, 3 months' payslips, and a bank statement.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Can I pay off my loan early? <span class="icon">+</span></div>
+      <div class="faq-a">Yes. We work with partners who allow early settlement with minimal or no early repayment fees. Ask your finance consultant for details when applying.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Do I need a bank account? <span class="icon">+</span></div>
+      <div class="faq-a">Yes, a Malawian bank account is required for finance applications. We work with major banks including Standard Bank, First Capital Bank, and National Bank of Malawi.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Is my information safe? <span class="icon">+</span></div>
+      <div class="faq-a">Absolutely. Your personal and financial information is kept strictly confidential and only shared with our approved finance partners as part of your application.</div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  let termMonths = 24;
+
+  // Populate car dropdown after CARS loads
+  document.addEventListener('DOMContentLoaded', () => {
+    const sel = document.getElementById('f-car');
+    CARS.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `${c.year} ${c.make} ${c.model} — ${formatPrice(c.price)}`;
+      sel.appendChild(opt);
+    });
+    calc();
+  });
+
+  function setTerm(m) {
+    termMonths = m;
+    document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('term-val').textContent = m + ' months';
+    calc();
+  }
+
+  function calc() {
+    const price   = parseInt(document.getElementById('price-slider').value);
+    const depPct  = parseInt(document.getElementById('deposit-slider').value);
+    const rate    = parseFloat(document.getElementById('rate-slider').value);
+    const deposit = Math.round(price * depPct / 100);
+    const principal = price - deposit;
+    const monthly = Math.round(calcMonthlyPayment(price, deposit, rate, termMonths));
+    const totalRepay = monthly * termMonths + deposit;
+    const totalInterest = totalRepay - price;
+
+    document.getElementById('price-val').textContent    = formatPrice(price);
+    document.getElementById('deposit-val').textContent  = `${formatPrice(deposit)} (${depPct}%)`;
+    document.getElementById('rate-val').textContent     = rate + '%';
+
+    document.getElementById('monthly-payment').textContent = formatPrice(monthly);
+
+    document.getElementById('br-price').textContent     = formatPrice(price);
+    document.getElementById('br-deposit').textContent   = formatPrice(deposit);
+    document.getElementById('br-principal').textContent = formatPrice(principal);
+    document.getElementById('br-term').textContent      = termMonths + ' months';
+    document.getElementById('br-rate').textContent      = rate + '% per annum';
+    document.getElementById('br-interest').textContent  = formatPrice(totalInterest);
+    document.getElementById('br-total').textContent     = formatPrice(totalRepay);
+  }
+
+  function toggleFaq(el) { el.classList.toggle('open'); }
+
+  function submitQuote() {
+    const name  = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const carSel = document.getElementById('f-car');
+    const carText = carSel.options[carSel.selectedIndex]?.text || 'Not specified';
+    if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+
+    const price   = parseInt(document.getElementById('price-slider').value);
+    const depPct  = parseInt(document.getElementById('deposit-slider').value);
+    const rate    = parseFloat(document.getElementById('rate-slider').value);
+    const monthly = Math.round(calcMonthlyPayment(price, price * depPct/100, rate, termMonths));
+
+    const msg = `Hello MFERA AUTOHUB! I'd like a formal finance quote.\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n🚗 Vehicle: ${carText}\n\n💰 My Calculation:\n• Vehicle Price: ${formatPrice(price)}\n• Deposit: ${depPct}%\n• Term: ${termMonths} months @ ${rate}%\n• Est. Monthly: ${formatPrice(monthly)}\n\nPlease send me a formal quote.`;
+    window.open('https://wa.me/265999000000?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  calc();
+</script>
+</body>
+</html>
